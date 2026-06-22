@@ -1,0 +1,8 @@
+# Local credentials — never commit
+arduino_secrets.h
+
+# Build artifacts
+build/
+*.bin
+*.elf
+*.hex

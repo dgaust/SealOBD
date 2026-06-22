@@ -1,3 +1,7 @@
+/*
+ * Simplified OBD Manager Header
+ */
+
 #ifndef OBD_MANAGER_H
 #define OBD_MANAGER_H
 
@@ -26,29 +30,18 @@ public:
     void disconnect();
     bool isConnected() const { return connected; }
     
-    bool readStateOfCharge(float& soc);
-    bool readBatteryTemperature(float& temp);
-    bool readBatteryVoltage(float& voltage);
     bool readAllData(VehicleData& data);
-    bool readTotalCharges(float& charges);
-    bool readTotalKwhCharged(float& kwh);
-    bool readTotalKwhDischarged(float& kwh);
     
-    int getConsecutiveTimeouts() const { return consecutiveTimeouts; }
-    bool isCarConnectionLost() const { return carConnectionLost; }
-    void resetTimeoutCounter();
+    static uint8_t charToInt(uint8_t value);
     
 private:
     BLEClientSerial bleSerial;
     ELM327 elm327;
     bool connected;
-    int consecutiveTimeouts;
-    bool carConnectionLost;
     
-    bool initializeELM327();
-    bool sendCommandWithTimeout(const char* command, unsigned long timeout);
-    uint8_t charToInt(uint8_t value);
-    void handleTimeout(const char* errorMsg);
+    bool readWithTimeout(const char* command, float& result, 
+                        const char* errorMsg, 
+                        bool (*parseFunc)(ELM327&, float&));
 };
 
-#endif // OBD_MANAGER_H
+#endif
